@@ -1,0 +1,26 @@
+﻿@model CRUD_MariaDB_Web.Models.Author
+
+@{
+    ViewData["Title"] = "Eliminar Autor";
+}
+
+<h1>¿Estás seguro de que quieres eliminar este autor?</h1>
+<div>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-3">ID</dt>
+        <dd class="col-sm-9">@Model.AuId</dd>
+        
+        <dt class="col-sm-3">Nombre Completo</dt>
+        <dd class="col-sm-9">@Model.AuFname @Model.AuLname</dd>
+        
+        <dt class="col-sm-3">Ciudad</dt>
+        <dd class="col-sm-9">@Model.City</dd>
+    </dl>
+    
+    <form asp-action="Delete">
+        <input type="hidden" asp-for="AuId" />
+        <input type="submit" value="Confirmar Eliminación" class="btn btn-danger" /> |
+        <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+    </form>
+</div>

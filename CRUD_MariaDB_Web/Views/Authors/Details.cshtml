@@ -1,0 +1,40 @@
+﻿@model CRUD_MariaDB_Web.Models.Author
+
+@{
+    ViewData["Title"] = "Detalles del Autor";
+}
+
+<h1>Detalles del Autor</h1>
+
+<div>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-3">ID (SSN)</dt>
+        <dd class="col-sm-9">@Model.AuId</dd>
+
+        <dt class="col-sm-3">Nombre Completo</dt>
+        <dd class="col-sm-9">@Model.AuFname @Model.AuLname</dd>
+
+        <dt class="col-sm-3">Teléfono</dt>
+        <dd class="col-sm-9">@Model.Phone</dd>
+
+        <dt class="col-sm-3">Dirección</dt>
+        <dd class="col-sm-9">@Model.Address, @Model.City, @Model.State (@Model.Zip)</dd>
+
+        <dt class="col-sm-3">Tiene Contrato</dt>
+        <dd class="col-sm-9">@(Model.Contract == true ? "Sí" : "No")</dd>
+
+        <dt class="col-sm-3">Estado en Sistema</dt>
+        <dd class="col-sm-9">
+            <span class="badge @(Model.IsActive == true ? "bg-success" : "bg-danger")">
+                @(Model.IsActive == true ? "Activo" : "Inactivo")
+            </span>
+        </dd>
+
+        <dt class="col-sm-3">Creado por</dt>
+        <dd class="col-sm-9">@Model.CreatedBy el @Model.CreatedAt</dd>
+    </dl>
+</div>
+<div>
+    <a asp-action="Index" class="btn btn-secondary">Volver a la lista</a>
+</div>
